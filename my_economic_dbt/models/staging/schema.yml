@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_cpi
+    description: "Staging model for Malaysia Consumer Price Index data."
+
+    columns:
+      - name: date
+        description: "Monthly CPI observation date."
+        data_tests:
+          - not_null
+
+      - name: division
+        description: "CPI expenditure division."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'overall'
+                  - '01'
+                  - '02'
+                  - '03'
+                  - '04'
+                  - '05'
+                  - '06'
+                  - '07'
+                  - '08'
+                  - '09'
+                  - '10'
+                  - '11'
+                  - '12'
+                  - '13'

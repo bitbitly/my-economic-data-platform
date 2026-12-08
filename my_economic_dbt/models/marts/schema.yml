@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: mart_cpi_by_division
+    description: "Monthly CPI analytical data grouped by division."
+
+    columns:
+      - name: division
+        description: "CPI expenditure division."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'overall'
+                  - '01'
+                  - '02'
+                  - '03'
+                  - '04'
+                  - '05'
+                  - '06'
+                  - '07'
+                  - '08'
+                  - '09'
+                  - '10'
+                  - '11'
+                  - '12'
+                  - '13'
+
+      - name: month
+        description: "Monthly CPI observation date."
+        data_tests:
+          - not_null
+
+      - name: total_observations
+        description: "Total records in each division and month."
+        data_tests:
+          - not_null
+
+      - name: available_observations
+        description: "Number of non-missing CPI values."
+        data_tests:
+          - not_null
+          
